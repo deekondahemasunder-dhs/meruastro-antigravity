@@ -89,12 +89,14 @@ export function HoroscopeBirthForm() {
       const previewReport = await generateHoroscopePreview(values);
       setReport(previewReport);
       router.push("/horoscope/result");
-    } catch {
+    } catch (err) {
       setIsGenerating(false);
       setSubmitError(
-        isTelugu
-          ? "నివేదిక సిద్ధం చేసే సమయంలో సమస్య ఎదురైంది. దయచేసి మీ వివరాలను మళ్లీ తనిఖీ చేయండి."
-          : "Something went wrong while preparing your preview report. Please review your details and try again."
+        err instanceof Error
+          ? err.message
+          : isTelugu
+            ? "నివేదిక సిద్ధం చేసే సమయంలో సమస్య ఎదురైంది. దయచేసి మీ వివరాలను మళ్లీ తనిఖీ చేయండి."
+            : "Unable to calculate horoscope from the backend engine. Please ensure the FastAPI server is running and try again."
       );
     }
   };
@@ -616,8 +618,8 @@ export function HoroscopeBirthForm() {
                           className="w-full h-[44px] rounded-[10px] border border-border bg-input-bg px-2.5 text-[13.5px] text-foreground focus:outline-none focus:border-primary"
                         >
                           <option value="lahiri">Lahiri (Default)</option>
-                          <option value="raman">B. V. Raman</option>
-                          <option value="kp">KP</option>
+                          <option value="raman" disabled>B. V. Raman (Coming soon)</option>
+                          <option value="kp" disabled>KP (Coming soon)</option>
                         </select>
                       </div>
                       <div>
@@ -632,9 +634,9 @@ export function HoroscopeBirthForm() {
                           {...register("houseSystem")}
                           className="w-full h-[44px] rounded-[10px] border border-border bg-input-bg px-2.5 text-[13.5px] text-foreground focus:outline-none focus:border-primary"
                         >
-                          <option value="whole_sign">Whole Sign</option>
-                          <option value="equal">Equal House</option>
-                          <option value="placidus">Placidus</option>
+                          <option value="whole_sign">Whole Sign (Default)</option>
+                          <option value="equal" disabled>Equal House (Coming soon)</option>
+                          <option value="placidus" disabled>Placidus (Coming soon)</option>
                         </select>
                       </div>
                       <div>

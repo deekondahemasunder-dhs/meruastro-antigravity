@@ -60,7 +60,7 @@ export function PlanetaryTable({ rows }: { rows: PlanetaryPositionRow[] }) {
                   {row.pada}
                 </td>
                 <td className="py-3.5 px-4 text-center text-foreground tabular-nums">
-                  {row.house}
+                  {row.house > 0 ? row.house : "—"}
                 </td>
                 <td className="py-3.5 px-4 whitespace-nowrap">
                   <span
@@ -124,7 +124,7 @@ export function PlanetaryTable({ rows }: { rows: PlanetaryPositionRow[] }) {
               <div>
                 <span className="text-muted block text-[11px]">House</span>
                 <span className="font-medium text-foreground">
-                  House {row.house}
+                  {row.house > 0 ? `House ${row.house}` : "Unavailable"}
                 </span>
               </div>
             </div>

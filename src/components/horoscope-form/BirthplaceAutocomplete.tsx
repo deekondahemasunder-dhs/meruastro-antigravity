@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { MapPin, Loader2, AlertCircle, SearchX } from "lucide-react";
-import { searchDemoBirthplaces } from "@/data/locations";
+import { searchBirthplacesApi } from "@/lib/api/horoscope-client";
 import type { BirthplaceSuggestion } from "@/types/birth-details";
 
 interface BirthplaceAutocompleteProps {
@@ -61,7 +61,7 @@ export function BirthplaceAutocomplete({
 
     const timer = setTimeout(async () => {
       try {
-        const list = await searchDemoBirthplaces(query, countryCode);
+        const list = await searchBirthplacesApi(query, countryCode);
         if (requestIdRef.current === reqId) {
           setResults(list);
           setLoading(false);
@@ -121,11 +121,14 @@ export function BirthplaceAutocomplete({
       {selectedPlace && (
         <p className="mt-1.5 text-[11.5px] text-muted flex flex-wrap items-center gap-x-2">
           <span className="font-medium text-primary-deep">
-            Selected sample coordinates:
+            Coordinates:
           </span>
           <span>
-            {selectedPlace.latitude.toFixed(4)}° N,{" "}
-            {selectedPlace.longitude.toFixed(4)}° E · {selectedPlace.timezone}
+            {Math.abs(selectedPlace.latitude).toFixed(4)}°{" "}
+            {selectedPlace.latitude >= 0 ? "N" : "S"},{" "}
+            {Math.abs(selectedPlace.longitude).toFixed(4)}°{" "}
+            {selectedPlace.longitude >= 0 ? "E" : "W"} ·{" "}
+            {selectedPlace.timezone}
           </span>
         </p>
       )}
@@ -146,17 +149,17 @@ export function BirthplaceAutocomplete({
         >
           <div className="flex items-center justify-between px-3.5 py-2 border-b border-border/70 bg-peach-soft/45">
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
-              Sample Directory (Demo Preview)
+              Select Birthplace
             </span>
             <span className="text-[10.5px] text-muted">
-              Place · District · State
+              City · State · Timezone
             </span>
           </div>
 
           {loading ? (
             <div className="flex items-center justify-center gap-2 px-4 py-6 text-[13px] text-muted">
               <Loader2 className="h-4 w-4 animate-spin text-primary" />
-              Searching sample locations...
+              Searching locations...
             </div>
           ) : fetchError ? (
             <div className="flex items-start gap-2.5 px-4 py-4 text-[13px] text-primary-deep bg-[#FFF6F3]">
@@ -170,11 +173,10 @@ export function BirthplaceAutocomplete({
             <div className="flex flex-col items-center justify-center text-center px-4 py-5">
               <SearchX className="h-4 w-4 text-muted mb-1.5" />
               <p className="text-[13px] font-medium text-foreground">
-                No match in sample directory
+                No matching locations found
               </p>
               <p className="text-[12px] text-muted mt-0.5">
-                You can keep typing your birthplace name manually. Full global
-                lookup connects via the Python engine.
+                Try another spelling or search for the nearest city or district.
               </p>
             </div>
           ) : (
@@ -204,15 +206,26 @@ export function BirthplaceAutocomplete({
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
-                        <p
-                          className={`text-[14px] font-semibold truncate ${
-                            isSelected ? "text-primary-deep" : "text-foreground"
-                          }`}
-                        >
-                          {place.name}
-                        </p>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <p
+                            className={`text-[14px] font-semibold truncate ${
+                              isSelected ? "text-primary-deep" : "text-foreground"
+                            }`}
+                          >
+                            {place.name}
+                          </p>
+                          <span className="text-[10.5px] text-muted shrink-0">
+                            {place.timezone}
+                          </span>
+                        </div>
                         <p className="text-[12px] text-muted truncate">
                           {place.district} · {place.state}, {place.country}
+                        </p>
+                        <p className="text-[11px] text-muted-light mt-0.5 font-mono">
+                          {Math.abs(place.latitude).toFixed(4)}°{" "}
+                          {place.latitude >= 0 ? "N" : "S"},{" "}
+                          {Math.abs(place.longitude).toFixed(4)}°{" "}
+                          {place.longitude >= 0 ? "E" : "W"}
                         </p>
                       </div>
                     </button>

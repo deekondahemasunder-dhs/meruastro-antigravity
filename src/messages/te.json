@@ -27,28 +27,28 @@
     "countryLabel": "పుట్టిన దేశం",
     "birthplaceLabel": "పుట్టిన ఊరు / నగరం",
     "birthplacePlaceholder": "మీ ఊరి పేరు టైప్ చేయండి",
-    "birthplaceHelper": "నమూనా ప్రదేశాల జాబితా అందుబాటులో ఉంది.",
+    "birthplaceHelper": "",
     "birthDateLabel": "పుట్టిన తేదీ",
     "birthDatePlaceholder": "DD/MM/YYYY",
     "birthTimeLabel": "పుట్టిన సమయం",
     "birthTimeAccuracyLabel": "సమయ ఖచ్చితత్వం",
-    "unknownTimeCheckbox": "పుట్టిన సమయం తెలియదు",
+    "unknownTimeCheckbox": "నాకు పుట్టిన సమయం తెలియదు",
     "genderLabel": "లింగం",
     "optionalTag": "ఐచ్ఛికం",
     "reportLanguageLabel": "నివేదిక భాష",
     "chartStyleLabel": "కుండలి చార్ట్ శైలి",
     "contactAccordionTitle": "సంప్రదింపు వివరాలు",
     "contactAccordionHint": "ఈ వివరాలు ఎవరికీ పంపబడవు",
-    "advancedAccordionTitle": "అదనపు గణన ఎంపికలు",
-    "advancedAccordionHint": "రాబోయే జ్యోతిష్య ఇంజిన్ కోసం సిద్ధం చేయబడింది",
-    "submitCta": "నా జాతకాన్ని చూడండి",
-    "submittingCta": "మీ జాతకం సిద్ధమవుతోంది...",
+    "advancedAccordionTitle": "గణన ఎంపికలు",
+    "advancedAccordionHint": "లహరి అయనాంశం మరియు హోల్ సైన్ భావాలు",
+    "submitCta": "ఉచిత జాతకం రూపొందించండి",
+    "submittingCta": "మీ జాతకం గణించబడుతోంది...",
     "submitFootnote": "ఉచిత సేవ · లాగిన్ అవసరం లేదు"
   },
   "loading": {
     "title": "మీ జన్మ జాతకం సిద్ధమవుతోంది",
-    "subtitle": "మీరు ఎంచుకున్న భాష మరియు చార్ట్ శైలితో నివేదిక రూపుదిద్దుకుంటోంది.",
-    "badge": "నమూనా నివేదిక"
+    "subtitle": "గ్రహస్థితులు, కుండలి చక్రాలు, పంచాంగం మరియు దశా వివరాలు గణించబడుతున్నాయి.",
+    "badge": "లైవ్ ఇంజిన్"
   },
   "report": {
     "badge": "సంపూర్ణ జన్మ జాతకం",
@@ -98,7 +98,7 @@
         "short": "గ్రహస్థితులు",
         "eyebrow": "నవగ్రహ పట్టిక",
         "title": "గ్రహస్థితులు",
-        "subtitle": "నమూనా గ్రహ స్థానాల పట్టిక (నిజమైన గణన ఇంజిన్ తర్వాత అనుసంధానించబడుతుంది)."
+        "subtitle": "NASA JPL DE440s మరియు లహరి అయనాంశంతో గణించిన గ్రహ స్థానాలు."
       },
       "panchanga": {
         "nav": "పంచాంగ వివరాలు",
@@ -112,7 +112,7 @@
         "short": "దశలు",
         "eyebrow": "గ్రహ దశా కాలాలు",
         "title": "విమ్శోత్తరి దశలు మరియు అంతర్దశలు",
-        "subtitle": "నమూనా దశా కాలక్రమం మరియు అంతర్దశ వివరాలు."
+        "subtitle": "చంద్ర నక్షత్రం ఆధారంగా గణించిన 120 సంవత్సరాల మహాదశ మరియు అంతర్దశ కాలక్రమం."
       },
       "personality": {
         "nav": "వ్యక్తిత్వ విశ్లేషణ",

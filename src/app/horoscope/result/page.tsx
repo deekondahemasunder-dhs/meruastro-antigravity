@@ -181,9 +181,17 @@ export default function HoroscopeResultPage() {
             {/* 01 OVERVIEW */}
             <section id="overview" className="print-section space-y-4 scroll-mt-28">
               <UncertaintyNotice
-                title={t.report.demoNoticeTitle}
-                body={t.report.demoNoticeBody}
-                badge={t.loading.badge}
+                title={
+                  report.mode === "live-engine"
+                    ? "Live Astronomical Engine Report"
+                    : t.report.demoNoticeTitle
+                }
+                body={
+                  report.mode === "live-engine"
+                    ? `${report.engineVersion}. ${report.disclaimer}`
+                    : t.report.demoNoticeBody
+                }
+                badge={report.mode === "live-engine" ? "LIVE DE440s" : t.loading.badge}
               />
 
               <div>
@@ -259,7 +267,9 @@ export default function HoroscopeResultPage() {
                   <p className="text-[13.5px] text-muted mt-1">
                     {chartStyleLabel} ·{" "}
                     <span className="text-primary-deep font-medium">
-                      {t.report.sampleChartLabel}
+                      {report.mode === "live-engine"
+                        ? "Live DE440s (Lahiri)"
+                        : t.report.sampleChartLabel}
                     </span>
                   </p>
                 </div>

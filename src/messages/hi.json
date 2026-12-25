@@ -27,7 +27,7 @@
     "countryLabel": "जन्म देश",
     "birthplaceLabel": "जन्म शहर या गाँव",
     "birthplacePlaceholder": "अपना जन्म स्थान टाइप करें",
-    "birthplaceHelper": "यह नमूना स्थानों की सूची है। पूर्ण वैश्विक निर्देशांक और समय-क्षेत्र भविष्य के इंजन से जुड़ेंगे।",
+    "birthplaceHelper": "",
     "birthDateLabel": "जन्म तिथि",
     "birthDatePlaceholder": "DD/MM/YYYY",
     "birthTimeLabel": "जन्म समय",

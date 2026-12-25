@@ -75,7 +75,7 @@ export function DashaTimeline({
                     </span>
                     {period.isCurrent && (
                       <span className="rounded-full bg-selected border border-primary/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-deep">
-                        Sample Current
+                        Current
                       </span>
                     )}
                     <span className="text-[12px] text-muted">

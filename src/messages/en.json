@@ -27,7 +27,7 @@
     "countryLabel": "Country of birth",
     "birthplaceLabel": "City or village of birth",
     "birthplacePlaceholder": "Start typing your birthplace",
-    "birthplaceHelper": "Frontend demo uses a curated sample directory. Global coordinate & historical timezone resolution connects via the Python engine.",
+    "birthplaceHelper": "",
     "birthDateLabel": "Birth date",
     "birthDatePlaceholder": "DD/MM/YYYY",
     "birthTimeLabel": "Birth time",
@@ -38,17 +38,17 @@
     "reportLanguageLabel": "Choose your report language",
     "chartStyleLabel": "Choose your Kundali chart style",
     "contactAccordionTitle": "Optional contact details",
-    "contactAccordionHint": "Never transmitted or stored in this frontend preview",
-    "advancedAccordionTitle": "Advanced calculation settings",
-    "advancedAccordionHint": "Prepared for future astrology engine integration",
-    "submitCta": "Reveal My Horoscope",
-    "submittingCta": "Preparing your preview...",
+    "contactAccordionHint": "Never transmitted or stored on external servers",
+    "advancedAccordionTitle": "Calculation settings",
+    "advancedAccordionHint": "Standard Lahiri ayanamsa & Whole Sign houses enabled",
+    "submitCta": "Generate Free Horoscope",
+    "submittingCta": "Calculating your chart...",
     "submitFootnote": "Free access · No registration required"
   },
   "loading": {
-    "title": "Preparing your cosmic blueprint.",
-    "subtitle": "Assembling your personalized frontend report preview with your chosen language and Kundali chart layout.",
-    "badge": "PREVIEW MODE"
+    "title": "Calculating your cosmic blueprint.",
+    "subtitle": "Computing planetary positions, Kundali charts, Panchanga, and Vimshottari Dasha from NASA JPL DE440s.",
+    "badge": "LIVE ENGINE"
   },
   "report": {
     "badge": "COMPLETE JANMA KUNDALI",
@@ -98,7 +98,7 @@
         "short": "Planets",
         "eyebrow": "GRAHA POSITIONS",
         "title": "Planetary Positions",
-        "subtitle": "Sidereal planetary layout template (sample demonstration data)."
+        "subtitle": "Apparent geocentric sidereal positions calculated using NASA JPL DE440s (Lahiri ayanamsa)."
       },
       "panchanga": {
         "nav": "Panchanga Details",
@@ -112,7 +112,7 @@
         "short": "Dasha",
         "eyebrow": "PLANETARY PERIODS",
         "title": "Vimshottari Mahadasha & Antardasha",
-        "subtitle": "Interactive timeline illustrating Mahadasha and Antardasha structure using sample demonstration periods."
+        "subtitle": "Interactive 120-year Mahadasha and Antardasha timeline calculated using BPHS Ch. 46 (365.2425 days/year)."
       },
       "personality": {
         "nav": "Personality Analysis",

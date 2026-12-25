@@ -237,7 +237,7 @@ export function KundaliChart({
           fill={accentColor}
           fontWeight={600}
         >
-          SAMPLE CHART
+          {chart.note?.toLowerCase().includes("sample") ? "SAMPLE CHART" : "LAHIRI"}
         </text>
       </svg>
     );
@@ -418,7 +418,7 @@ export function KundaliChart({
         fill={accentColor}
         fontWeight={600}
       >
-        SAMPLE
+        {chart.note?.toLowerCase().includes("sample") ? "SAMPLE" : "LAHIRI"}
       </text>
 
       {Array.from({ length: 12 }, (_, i) => i + 1).map((sign) => {
