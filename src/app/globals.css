@@ -1,26 +1,260 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-deep: var(--primary-deep);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-champagne: var(--champagne);
+  --color-champagne-soft: var(--champagne-soft);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-selected: var(--selected);
+  --color-input-bg: var(--input-background);
+
+  --font-sans: var(--font-jakarta), "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-telugu: var(--font-telugu), var(--font-jakarta), sans-serif;
+  --font-devanagari: var(--font-devanagari), var(--font-jakarta), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-jakarta), var(--font-telugu), var(--font-devanagari), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Language-specific font optimization */
+  [data-lang="te"],
+  [data-lang="te"] h1,
+  [data-lang="te"] h2,
+  [data-lang="te"] h3,
+  [data-lang="te"] label,
+  [data-lang="te"] button,
+  [data-lang="te"] input,
+  [data-lang="te"] p,
+  [data-lang="te"] span {
+    font-family: var(--font-telugu), var(--font-jakarta), sans-serif;
+  }
+  [data-lang="te"] .font-editorial {
+    font-family: var(--font-telugu), var(--font-jakarta), sans-serif;
+    font-style: normal;
+    letter-spacing: -0.01em;
+    line-height: 1.24;
+  }
+  [data-lang="hi"],
+  [data-lang="hi"] .font-editorial {
+    font-family: var(--font-devanagari), var(--font-jakarta), sans-serif;
+    font-style: normal;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-editorial {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+.btn-primary-gradient {
+  background: var(--primary-gradient);
+  box-shadow: var(--shadow-cta);
+  transition: transform 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm), filter 180ms var(--ease-calm);
+}
+
+.btn-primary-gradient:hover:not(:disabled) {
+  background: linear-gradient(110deg, #D43419, #E94B29);
+  box-shadow: var(--shadow-cta-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.card-luxury {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-cosmic-bg {
+  background:
+    radial-gradient(ellipse 68% 58% at 18% 22%, rgba(248, 224, 206, 0.72) 0%, rgba(250, 247, 242, 0) 68%),
+    radial-gradient(ellipse 52% 48% at 88% 82%, rgba(248, 224, 206, 0.42) 0%, rgba(250, 247, 242, 0) 70%),
+    var(--background);
+}
+
+.report-header-bg {
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 15%, rgba(248, 224, 206, 0.65) 0%, rgba(250, 247, 242, 0) 72%),
+    radial-gradient(ellipse 40% 60% at 10% 90%, rgba(211, 154, 110, 0.14) 0%, rgba(250, 247, 242, 0) 70%),
+    #FFFDFB;
+}
+
+/* Slow orbital animation for loading screen */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-orbit {
+  animation: orbit-spin 14s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 22s linear infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-warm {
+  background: linear-gradient(90deg, #F4ECE3 25%, #FAF4ED 50%, #F4ECE3 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-pulse-gentle,
+  .skeleton-warm {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A4 Print / Save as PDF Styles */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #282420 !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-cover-page {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 262mm;
+    page-break-after: always;
+    break-after: page;
+    border: 1px solid #E4DDD5;
+    padding: 20mm 16mm;
+    background: #FFFDFB !important;
+  }
+
+  .print-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #E4DDD5 !important;
+    margin-bottom: 10mm !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-full-width {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-report-grid {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
 }

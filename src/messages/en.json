@@ -1,0 +1,159 @@
+{
+  "brand": {
+    "name": "MERU ASTRO",
+    "tagline": "Ancient Wisdom. Modern Intelligence.",
+    "parent": "A MERU Technologies product"
+  },
+  "nav": {
+    "home": "Home",
+    "freeHoroscope": "Free Horoscope",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "THE WISDOM OF THE STARS",
+    "headlineLine1": "Discover your",
+    "headlineLine2": "cosmic blueprint.",
+    "description": "Your birth chart. Your unique journey. Explore the timeless wisdom of Vedic astrology.",
+    "trustNote": "Structured Janma Kundali preview · No registration required"
+  },
+  "form": {
+    "headerTitle": "Free Horoscope",
+    "headerSubtitle": "Personalized Janma Kundali",
+    "freeBadge": "FREE",
+    "section1Heading": "Birth Details",
+    "section2Heading": "Personalize Your Report",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Enter your full name",
+    "countryLabel": "Country of birth",
+    "birthplaceLabel": "City or village of birth",
+    "birthplacePlaceholder": "Start typing your birthplace",
+    "birthplaceHelper": "Frontend demo uses a curated sample directory. Global coordinate & historical timezone resolution connects via the Python engine.",
+    "birthDateLabel": "Birth date",
+    "birthDatePlaceholder": "DD/MM/YYYY",
+    "birthTimeLabel": "Birth time",
+    "birthTimeAccuracyLabel": "Birth-time accuracy",
+    "unknownTimeCheckbox": "I don't know my birth time",
+    "genderLabel": "Gender",
+    "optionalTag": "Optional",
+    "reportLanguageLabel": "Choose your report language",
+    "chartStyleLabel": "Choose your Kundali chart style",
+    "contactAccordionTitle": "Optional contact details",
+    "contactAccordionHint": "Never transmitted or stored in this frontend preview",
+    "advancedAccordionTitle": "Advanced calculation settings",
+    "advancedAccordionHint": "Prepared for future astrology engine integration",
+    "submitCta": "Reveal My Horoscope",
+    "submittingCta": "Preparing your preview...",
+    "submitFootnote": "Free access · No registration required"
+  },
+  "loading": {
+    "title": "Preparing your cosmic blueprint.",
+    "subtitle": "Assembling your personalized frontend report preview with your chosen language and Kundali chart layout.",
+    "badge": "PREVIEW MODE"
+  },
+  "report": {
+    "badge": "COMPLETE JANMA KUNDALI",
+    "greetingPrefix": "Namaste,",
+    "demoNoticeTitle": "Demonstration Report Content",
+    "demoNoticeBody": "Your entered birth details are displayed locally in this report. Planetary placements, Panchanga, Dasha timelines, Yogas/Doshas, and interpretive sections use clearly labeled sample data until the verified astrology calculation engine is connected.",
+    "editDetails": "Edit Birth Details",
+    "downloadPdf": "Download PDF",
+    "printReport": "Download Horoscope Report (PDF)",
+    "unavailable": "Pending engine",
+    "sampleChartLabel": "Sample demonstration chart",
+    "tocTitle": "Report Contents",
+    "chartStyleLabel": "Chart Style",
+    "reportLanguageLabel": "Report Language",
+    "keyProfile": {
+      "rashi": "Janma Rashi",
+      "nakshatra": "Nakshatra",
+      "pada": "Nakshatra Pada",
+      "lagna": "Lagna",
+      "rashiLord": "Rashi Lord",
+      "mahadasha": "Current Mahadasha"
+    },
+    "sections": {
+      "overview": {
+        "nav": "Overview",
+        "short": "Overview",
+        "eyebrow": "KEY BIRTH PROFILE",
+        "title": "Horoscope Summary"
+      },
+      "janma": {
+        "nav": "Janma Vivaraalu",
+        "short": "Birth Profile",
+        "eyebrow": "BIRTH PARTICULARS",
+        "title": "Complete Janma Vivaraalu",
+        "subtitle": "Your entered birth details alongside structured Vedic astrology slots prepared for the verified calculation engine."
+      },
+      "charts": {
+        "nav": "Kundali Charts",
+        "short": "Charts",
+        "eyebrow": "VECTOR CHARTS",
+        "title": "Kundali Charts",
+        "d1Title": "D1 Rashi Kundali",
+        "d9Title": "D9 Navamsa Kundali"
+      },
+      "planets": {
+        "nav": "Planetary Positions",
+        "short": "Planets",
+        "eyebrow": "GRAHA POSITIONS",
+        "title": "Planetary Positions",
+        "subtitle": "Sidereal planetary layout template (sample demonstration data)."
+      },
+      "panchanga": {
+        "nav": "Panchanga Details",
+        "short": "Panchanga",
+        "eyebrow": "FIVE ALMANAC LIMBS",
+        "title": "Panchanga Details",
+        "subtitle": "Select any card to read its traditional Jyotisha explanation."
+      },
+      "dasha": {
+        "nav": "Vimshottari Dasha",
+        "short": "Dasha",
+        "eyebrow": "PLANETARY PERIODS",
+        "title": "Vimshottari Mahadasha & Antardasha",
+        "subtitle": "Interactive timeline illustrating Mahadasha and Antardasha structure using sample demonstration periods."
+      },
+      "personality": {
+        "nav": "Personality Analysis",
+        "short": "Personality",
+        "eyebrow": "EDITORIAL REFLECTIONS",
+        "title": "Personality, Strengths & Challenges",
+        "subtitle": "Traditional astrology reflections presented clearly distinct from scientifically established findings."
+      },
+      "yogas": {
+        "nav": "Yogas and Doshas",
+        "short": "Yogas",
+        "eyebrow": "CLASSICAL COMBINATIONS",
+        "title": "Yogas and Doshas",
+        "subtitle": "Neutral, balanced presentation including classical conditions and traditional exceptions (Parihara)."
+      },
+      "life": {
+        "nav": "Life Interpretations",
+        "short": "Life Areas",
+        "eyebrow": "LIFE DOMAINS",
+        "title": "Traditional Life Interpretations",
+        "subtitle": "Structured editorial sections prepared for source-supported insights across key areas of life."
+      },
+      "download": {
+        "nav": "Download Report",
+        "short": "Download",
+        "eyebrow": "PRINT & SAVE AS PDF",
+        "title": "Download Report",
+        "subtitle": "Generate an A4 portrait PDF with personalized cover page, table of contents, vector Kundali charts, tables, and methodology notes."
+      }
+    }
+  },
+  "home": {
+    "includesTitle": "What Your Horoscope Includes",
+    "includesSubtitle": "A thoughtfully organized Janma Kundali report designed for clarity, reflection, and effortless reading.",
+    "howTitle": "How It Works",
+    "howSubtitle": "Three calm steps from birth details to your complete printable report.",
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "footer": {
+    "about": "About",
+    "privacy": "Privacy information",
+    "disclaimer": "Astrology disclaimer"
+  }
+}

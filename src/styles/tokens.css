@@ -1,0 +1,56 @@
+:root {
+  /* Typography stacks (Google Fonts loaded via stylesheet link + graceful fallbacks) */
+  --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Nirmala UI", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+
+  /* Core Brand Palette — Luxury Minimal Cosmic Peach */
+  --primary: #E94B29;
+  --primary-hover: #C73519;
+  --primary-deep: #B52E14;
+  --peach: #F8E0CE;
+  --peach-soft: #FDF3EB;
+  --background: #FAF7F2;
+  --foreground: #282420;
+  --champagne: #D39A6E;
+  --champagne-soft: #E8CCB4;
+  --surface: #FFFFFF;
+  --muted: #6E5F54;
+  --muted-light: #9A8B7F;
+  --border: #E4DDD5;
+  --border-strong: #D6CCC2;
+  --selected: #FFF1E8;
+  --input-background: #FCFBF9;
+  --primary-gradient: linear-gradient(110deg, #E63B1E, #F76B32);
+
+  /* Semantic Status (neutral, calm, non-alarming) */
+  --status-positive-bg: #F3F6F1;
+  --status-positive-text: #3A5A3E;
+  --status-positive-border: #D4DFD2;
+  --status-neutral-bg: #F6F1EB;
+  --status-neutral-text: #6E5F54;
+  --status-neutral-border: #E4DDD5;
+  --status-info-bg: #FFF5EE;
+  --status-info-text: #B52E14;
+  --status-info-border: #F2CFC0;
+
+  /* Spacing & Radii */
+  --radius-card: 18px;
+  --radius-subcard: 14px;
+  --radius-input: 10px;
+  --radius-button: 10px;
+  --header-height-desktop: 68px;
+  --header-height-mobile: 60px;
+  --container-max: 1200px;
+
+  /* Subtle Warm Shadows */
+  --shadow-card: 0 1px 2px rgba(40, 36, 32, 0.03), 0 12px 32px -12px rgba(40, 36, 32, 0.07);
+  --shadow-card-hover: 0 2px 6px rgba(40, 36, 32, 0.04), 0 16px 36px -14px rgba(40, 36, 32, 0.1);
+  --shadow-dropdown: 0 14px 36px -8px rgba(40, 36, 32, 0.14), 0 2px 6px rgba(40, 36, 32, 0.05);
+  --shadow-cta: 0 8px 20px -8px rgba(233, 75, 41, 0.45);
+  --shadow-cta-hover: 0 10px 24px -8px rgba(199, 53, 25, 0.55);
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}

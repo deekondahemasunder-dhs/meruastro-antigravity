@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# meruastro — Free Horoscope & Complete Kundali Report
+
+Frontend UI/UX application for **MERU ASTRO (Product 01)**, built with Next.js App Router, TypeScript, Tailwind CSS v4, React Hook Form, Zod, Lucide icons, and custom SVG illustrations.
+
+> **Frontend Preview Notice:** This release implements the complete end-to-end UI/UX customer journey. Birth details you enter remain locally in your browser session (never sent to external servers or placed in URLs). Astrological placements, Panchanga, Dasha timelines, and interpretive cards use clearly labeled demonstration data until the Python FastAPI astrology engine is connected.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4 + centralized CSS design tokens (`src/styles/tokens.css`)
+- **Forms & Validation:** `react-hook-form`, `zod`, `@hookform/resolvers`
+- **Icons:** `lucide-react` + original SVG logo, celestial artwork, and vector Kundali charts
+- **Fonts:** `Playfair Display`, `Plus Jakarta Sans`, `Noto Sans Telugu`, `Noto Sans Devanagari` (via `next/font/google`)
+- **i18n:** Dictionary-based architecture supporting English (`en`), Telugu (`te`), and Hindi (`hi`)
+
+## Project Structure
+
+```text
+src/
+  app/
+    page.tsx                  # Homepage with hero & embedded horoscope form
+    horoscope/result/page.tsx # Complete Kundali report preview & print view
+    layout.tsx                # Fonts, metadata, HoroscopeProvider
+    globals.css               # Tailwind v4 theme, animations, A4 print CSS
+    icon.svg                  # Mount Meru + orbit + rising sun favicon
+  components/
+    brand/                    # BrandLogo
+    layout/                   # SiteHeader, SiteFooter, LanguageSelector, HoroscopeHero, HomeSections
+    horoscope-form/           # HoroscopeBirthForm, CountrySelector, BirthplaceAutocomplete, BirthDateInput, BirthTimeInput, GenderSelector
+    horoscope-report/         # ReportHeader, BirthProfileCard, ReportNavigation, DownloadReportButton, PrintCoverPage
+    kundali-charts/           # KundaliChart (South/North/East SVG), ChartStyleSelector
+    report-sections/          # PlanetaryTable, PanchangaCard, DashaTimeline, InterpretationCard
+    ui/                       # SelectionTile, PrimaryButton, LoadingState, UncertaintyNotice, ErrorState, EmptyState
+  data/
+    locations.ts              # Curated demo birthplace directory
+    demo-horoscope.ts         # Clearly labeled demo report builder
+  lib/
+    api/horoscope-client.ts   # Future FastAPI engine & PDF contract
+    context/horoscope-context.tsx
+    i18n/index.ts
+    validation/birth-details-schema.ts
+  messages/
+    en.json, te.json, hi.json
+  styles/
+    tokens.css
+  types/
+    birth-details.ts, horoscope-report.ts
+docs/
+  UI_BLUEPRINT.md
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start local development server
+- `npm run build` — Create production build
+- `npm run start` — Serve production build
+- `npm run lint` — Run ESLint
 
-## Learn More
+## Complete Customer Journey
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Open `/` and enter your birth details in the embedded form (supports unknown birth time without fabricating a time).
+2. Choose your report language (`English`, `తెలుగు`, `हिन्दी`) and Kundali chart style (`South Indian`, `North Indian`, `East Indian`).
+3. Click **Reveal My Horoscope →** to view the celestial preview loading state and open `/horoscope/result`.
+4. Navigate all 10 report sections via the sticky left table of contents (desktop) or horizontally scrollable tabs (mobile).
+5. Switch chart styles live, expand Panchanga and Dasha cards, edit birth details, or click **Download PDF** to print/save an A4 portrait report with cover page.
